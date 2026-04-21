@@ -28,13 +28,18 @@ export const NavBar = () => {
     navigate("/");
   };
 
-  const userName = localStorage.getItem("user")
-    ? JSON.parse(localStorage.getItem("user")!)
-    : null;
-
   let myUser: string = "user";
-  if (userName) {
-    myUser = userName.firstName;
+  try {
+    const userJson = localStorage.getItem("user");
+    if (userJson && userJson !== "undefined" && userJson !== "null") {
+      const userName = JSON.parse(userJson);
+      if (userName?.firstName) {
+        myUser = userName.firstName;
+      }
+    }
+  } catch (error) {
+    console.error("Error parsing user from localStorage:", error);
+    localStorage.removeItem("user");
   }
 
   return (
@@ -143,7 +148,6 @@ export const NavBar = () => {
                 transition: "background-color 0.3s ease",
                 cursor: "pointer",
               }}
-              
             >
               👁️ Show my events
             </button>

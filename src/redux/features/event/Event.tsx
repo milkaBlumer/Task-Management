@@ -650,7 +650,7 @@ export const Event = () => {
             }}
             startIcon={<KeyboardBackspaceIcon />}
           >
-            Go Back
+            Back To Home
           </Button>
         </Box>
       </Box>

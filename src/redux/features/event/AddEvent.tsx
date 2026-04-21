@@ -6,7 +6,7 @@ import { fetchAddEvent } from "./eventSlice";
 // import { NavBar } from "../../../components/NavBar";
 import { Container, TextField, Button, Typography, Box } from "@mui/material";
 import { Event } from "../../../models/event";
-import { setEvent } from "./eventDetailSlice";
+// import { setEvent } from "./eventDetailSlice";
 // import icon5 from "./../../../assets/איקון5.png";
 import KeyboardBackspaceIcon from "@mui/icons-material/KeyboardBackspace";
 // import { Footer } from "../../../components/Footer";
@@ -22,11 +22,22 @@ export const AddEvent = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {}, [dispatch]);
+  /*
+   const handleAddCategoryTask = async () => {
+      try {
+        setIsTaskCategoryOpen(false);
+        setTaskCategoryDetails((prev) => ({ ...prev, taskCategoryName: "" }));
+        await dispatch(fetchAdd(taskCategoryDetails)).unwrap();
+      } catch (error) {
+        console.error("Failed to add category:", error);
+      }
+    };
+  */
 
   const handleSubmit = async () => {
     const res = await dispatch(fetchAddEvent(eventDetails)).unwrap();
     if (res?.status === 201) {
-      dispatch(setEvent(res.data));
+      //await dispatch(setEvent(res.data));
       navigate("/Event");
     }
   };
@@ -90,7 +101,7 @@ export const AddEvent = () => {
               backgroundColor: "black",
               "&:hover": { backgroundColor: "#333" },
             }}
-            onClick={() => navigate("/ShowAllEvents")}
+            // onClick={() => navigate("/ShowAllEvents")}
           >
             ➕ Add Event
           </Button>

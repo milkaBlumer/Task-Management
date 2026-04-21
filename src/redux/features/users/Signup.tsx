@@ -5,6 +5,7 @@ import { fetchCreate } from "./userSlice";
 import { User } from "../../../models/user";
 import { useNavigate } from "react-router-dom";
 import { hideNavBar, showNavBar } from "../../../components/navbarSlice";
+import { hideFooter, showFooter } from "../../../components/footerSlice";
 import {
   Container,
   TextField,
@@ -27,8 +28,10 @@ export const Signup = () => {
 
   useEffect(() => {
     dispatch(hideNavBar());
+    dispatch(hideFooter());
     return () => {
       dispatch(showNavBar());
+      dispatch(showFooter());
     };
   }, [dispatch]);
   // useEffect(()=>{
@@ -103,7 +106,7 @@ export const Signup = () => {
   return (
     <Box
       sx={{
-        // minHeight: "100vh",
+        minHeight: "100vh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",

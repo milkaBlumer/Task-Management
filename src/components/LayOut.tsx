@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 
 const AppLayout = () => {
   const showNavBar = useSelector((state: RootState) => state.navbar.showNavBar);
+  const showFooter = useSelector((state: RootState) => state.footer.showFooter);
 
   return (
     <Box
@@ -21,7 +22,7 @@ const AppLayout = () => {
       <Box sx={{ flex: 1 }}>
         <Outlet />
       </Box>
-      <Footer />
+      {showFooter && <Footer />}
     </Box>
   );
 };

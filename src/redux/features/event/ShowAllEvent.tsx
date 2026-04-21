@@ -11,7 +11,7 @@ import {
   Grid,
   Paper,
   Dialog,
-  DialogTitle,
+  
   DialogContent,
 } from "@mui/material";
 import { Event } from "../../../models/event";
@@ -39,39 +39,7 @@ export const ShowAllEvents = () => {
     <Box sx={{ bgcolor: "#f2f2f7", minHeight: "100vh", py: 10 }}>
       <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 4 } }}>
         {/*  */}
-        <Button
-          variant="outlined"
-          sx={{
-            color: "#000",
-            borderColor: "#000",
-            mt: "auto",
-            alignSelf: "center",
-            // alignItems: "center",
 
-            py: 1.2,
-            px: 3,
-            "&:hover": {
-              bgcolor: "rgba(255,255,255,0.1)",
-              borderColor: "#fff",
-            },
-          }}
-          onClick={() => setAddEvent(true)}
-        >
-          + Add Event
-        </Button>
-        {/* {addEvent && <AddEvent />} */}
-        <Dialog
-          open={addEvent}
-          onClose={() => setAddEvent(false)}
-          fullWidth
-          maxWidth="sm"
-        >
-          {/* <DialogTitle>Add Event</DialogTitle> */}
-
-          <DialogContent>
-            <AddEvent />
-          </DialogContent>
-        </Dialog>
         <br />
         <br />
         <Typography variant="h4" gutterBottom>
@@ -140,7 +108,7 @@ export const ShowAllEvents = () => {
             <Typography variant="h6" gutterBottom>
               No events found. Add a new one!
             </Typography>
-            <Button
+            {/* <Button
               sx={{
                 color: "#000",
                 borderColor: "#000",
@@ -160,11 +128,56 @@ export const ShowAllEvents = () => {
               onClick={() => navigate("/AddEvent")}
             >
               ➕ Add Event
-            </Button>
+            </Button> */}
           </Box>
         )}
 
-        <Box textAlign="center" mt={5}>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: 3,
+            mt: 5,
+            flexWrap: "wrap",
+          }}
+          textAlign="center"
+          mt={5}
+        >
+          <Button
+            variant="outlined"
+            sx={{
+              color: "#000",
+              borderColor: "#000",
+              mt: "auto",
+              alignSelf: "center",
+              // alignItems: "center",
+
+              py: 1.2,
+              px: 3,
+              "&:hover": {
+                bgcolor: "rgba(255,255,255,0.1)",
+                borderColor: "#fff",
+              },
+            }}
+            onClick={() => setAddEvent(true)}
+          >
+            + Add Event
+          </Button>
+          {/* {addEvent && <AddEvent />} */}
+          <Dialog
+            open={addEvent}
+            onClose={() => setAddEvent(false)}
+            fullWidth
+            maxWidth="sm"
+          >
+            {/* <DialogTitle>Add Event</DialogTitle> */}
+
+            <DialogContent>
+              <AddEvent />
+            </DialogContent>
+          </Dialog>
+
           <Button
             variant="outlined"
             color="inherit"
